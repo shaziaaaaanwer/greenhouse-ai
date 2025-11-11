@@ -65,7 +65,7 @@ export default function Home() {
       </main>
       <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
         <p className="text-xs text-muted-foreground">
-          Developed as a Minor Project on AI-Based Greenhouse Climate Control.
+          &copy; 2024 GreenAI Climate. All rights reserved.
         </p>
       </footer>
     </div>
