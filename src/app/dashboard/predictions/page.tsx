@@ -75,39 +75,39 @@ export default function PredictionsPage() {
 
   return (
     <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="md:col-span-3">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2"><BrainCircuit /> AI Predictions</CardTitle>
-            <CardDescription>Predict future temperature and humidity based on current trends.</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col sm:flex-row items-center gap-4">
-            <p className="font-medium">Prediction Horizon:</p>
-            <Select value={horizon} onValueChange={(value: Horizon) => setHorizon(value)}>
-              <SelectTrigger className="w-full sm:w-[180px]">
-                <SelectValue placeholder="Select horizon" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1">1 Hour</SelectItem>
-                <SelectItem value="3">3 Hours</SelectItem>
-                <SelectItem value="6">6 Hours</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button onClick={handlePredict} disabled={isPredicting}>
-              {isPredicting ? 'Predicting...' : 'Generate Forecast'}
-            </Button>
-          </CardContent>
-          {(predictedRangeTemp || predictedRangeHum) && !isPredicting && (
-             <CardFooter className="flex flex-col items-start gap-2 border-t pt-4">
-                <h3 className="font-semibold">Forecast Summary (next {horizon}h):</h3>
-                <div className="text-sm text-muted-foreground flex gap-4">
-                  {predictedRangeTemp && <p>Temperature: {predictedRangeTemp.min.toFixed(1)}°C - {predictedRangeTemp.max.toFixed(1)}°C</p>}
-                  {predictedRangeHum && <p>Humidity: {predictedRangeHum.min.toFixed(1)}% - {predictedRangeHum.max.toFixed(1)}%</p>}
-                </div>
-            </CardFooter>
-          )}
-        </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><BrainCircuit /> AI Predictions</CardTitle>
+          <CardDescription>Predict future temperature and humidity based on current trends.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col sm:flex-row items-center gap-4">
+          <p className="font-medium">Prediction Horizon:</p>
+          <Select value={horizon} onValueChange={(value: Horizon) => setHorizon(value)}>
+            <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectValue placeholder="Select horizon" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="1">1 Hour</SelectItem>
+              <SelectItem value="3">3 Hours</SelectItem>
+              <SelectItem value="6">6 Hours</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button onClick={handlePredict} disabled={isPredicting}>
+            {isPredicting ? 'Predicting...' : 'Generate Forecast'}
+          </Button>
+        </CardContent>
+        {(predictedRangeTemp || predictedRangeHum) && !isPredicting && (
+            <CardFooter className="flex flex-col items-start gap-2 border-t pt-4">
+              <h3 className="font-semibold">Forecast Summary (next {horizon}h):</h3>
+              <div className="text-sm text-muted-foreground flex gap-4">
+                {predictedRangeTemp && <p>Temperature: {predictedRangeTemp.min.toFixed(1)}°C - {predictedRangeTemp.max.toFixed(1)}°C</p>}
+                {predictedRangeHum && <p>Humidity: {predictedRangeHum.min.toFixed(1)}% - {predictedRangeHum.max.toFixed(1)}%</p>}
+              </div>
+          </CardFooter>
+        )}
+      </Card>
 
+      <div className="grid gap-4 md:grid-cols-3">
         <Card className="md:col-span-3">
           <CardHeader>
             <CardTitle>Temperature Forecast</CardTitle>
