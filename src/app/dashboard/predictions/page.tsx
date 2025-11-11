@@ -9,7 +9,7 @@ import { useDataStream } from '@/hooks/use-data-stream';
 import type { SensorData, PredictionData } from '@/lib/types';
 import { addDoc } from '@/lib/firestore-client';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis, ReferenceDot, Legend } from 'recharts';
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis, ReferenceDot, Legend, LineChart, Line } from 'recharts';
 import { BrainCircuit } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -108,7 +108,7 @@ export default function PredictionsPage() {
         )}
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-1">
+      <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Temperature Forecast</CardTitle>
@@ -120,21 +120,15 @@ export default function PredictionsPage() {
                   temperature: { label: "Actual", color: "hsl(var(--chart-1))" },
                   predicted_temp: { label: "Predicted", color: "hsl(var(--chart-1))" },
                 }}>
-                <AreaChart data={combinedData} margin={{ left: 12, right: 12 }}>
+                <LineChart data={combinedData} margin={{ left: 12, right: 12 }}>
                   <CartesianGrid vertical={false} />
                   <XAxis dataKey="time" tickLine={false} axisLine={false} tickMargin={8} />
                   <YAxis unit="°C" tickLine={false} axisLine={false} tickMargin={8} />
                   <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
-                  <defs>
-                      <linearGradient id="fillTemp" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.8}/>
-                          <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0.1}/>
-                      </linearGradient>
-                  </defs>
-                  <Area dataKey={(d) => d.type === 'real' ? d.temperature : null} type="monotone" fill="url(#fillTemp)" stroke="hsl(var(--chart-1))" name="Actual" strokeWidth={2} dot={false} />
-                  <Area dataKey={(d) => d.type === 'predicted' ? d.temperature : null} type="monotone" fill="url(#fillTemp)" stroke="hsl(var(--chart-1))" name="Predicted" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                  <Line dataKey={(d) => d.type === 'real' ? d.temperature : null} type="monotone" stroke="hsl(var(--chart-1))" name="Actual" strokeWidth={2} dot={false} />
+                  <Line dataKey={(d) => d.type === 'predicted' ? d.temperature : null} type="monotone" stroke="hsl(var(--chart-1))" name="Predicted" strokeWidth={2} strokeDasharray="5 5" dot={false} />
                   <Legend />
-                </AreaChart>
+                </LineChart>
               </ChartContainer>
             )}
             </div>
@@ -152,21 +146,15 @@ export default function PredictionsPage() {
                 humidity: { label: "Actual", color: "hsl(var(--chart-2))" },
                 predicted_hum: { label: "Predicted", color: "hsl(var(--chart-2))" },
               }}>
-                <AreaChart data={combinedData} margin={{ left: 12, right: 12 }}>
+                <LineChart data={combinedData} margin={{ left: 12, right: 12 }}>
                   <CartesianGrid vertical={false} />
                   <XAxis dataKey="time" tickLine={false} axisLine={false} tickMargin={8} />
                   <YAxis unit="%" tickLine={false} axisLine={false} tickMargin={8} />
                   <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
-                   <defs>
-                      <linearGradient id="fillHum" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.8}/>
-                          <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0.1}/>
-                      </linearGradient>
-                  </defs>
-                  <Area dataKey={(d) => d.type === 'real' ? d.humidity : null} type="monotone" fill="url(#fillHum)" stroke="hsl(var(--chart-2))" name="Actual" strokeWidth={2} dot={false} />
-                  <Area dataKey={(d) => d.type === 'predicted' ? d.humidity : null} type="monotone" fill="url(#fillHum)" stroke="hsl(var(--chart-2))" name="Predicted" strokeWidth={2} strokeDasharray="5 5" dot={false}/>
+                  <Line dataKey={(d) => d.type === 'real' ? d.humidity : null} type="monotone" stroke="hsl(var(--chart-2))" name="Actual" strokeWidth={2} dot={false} />
+                  <Line dataKey={(d) => d.type === 'predicted' ? d.humidity : null} type="monotone" stroke="hsl(var(--chart-2))" name="Predicted" strokeWidth={2} strokeDasharray="5 5" dot={false}/>
                   <Legend />
-                </AreaChart>
+                </LineChart>
               </ChartContainer>
             )}
             </div>
@@ -175,4 +163,5 @@ export default function PredictionsPage() {
       </div>
     </div>
   );
-}
+
+    
