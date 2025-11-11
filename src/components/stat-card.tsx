@@ -31,7 +31,7 @@ export function StatCard({
   chartColor,
   link
 }: StatCardProps) {
-  const trendIcon = trend > 0 ? ArrowUpRight : ArrowDownRight;
+  const TrendIcon = trend > 0 ? ArrowUpRight : ArrowDownRight;
   const trendColor = trend > 0 ? 'text-green-500' : 'text-red-500';
 
   return (
@@ -47,7 +47,7 @@ export function StatCard({
         <div className="text-xs text-muted-foreground flex items-center">
             {trend !== 0 && (
                 <>
-                    <span className={trendColor}><trendIcon className="inline h-4 w-4" /></span>
+                    <span className={trendColor}><TrendIcon className="inline h-4 w-4" /></span>
                     <span className="ml-1">{Math.abs(trend).toFixed(1)} {unit} from last</span>
                 </>
             )}
