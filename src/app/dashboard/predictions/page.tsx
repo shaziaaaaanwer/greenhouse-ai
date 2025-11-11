@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -107,8 +108,8 @@ export default function PredictionsPage() {
         )}
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-7">
+      <div className="grid gap-4 md:grid-cols-1">
+        <Card>
           <CardHeader>
             <CardTitle>Temperature Forecast</CardTitle>
           </CardHeader>
@@ -140,7 +141,7 @@ export default function PredictionsPage() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-7">
+        <Card>
           <CardHeader>
             <CardTitle>Humidity Forecast</CardTitle>
           </CardHeader>
