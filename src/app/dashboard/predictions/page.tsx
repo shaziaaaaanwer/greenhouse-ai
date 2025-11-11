@@ -74,7 +74,7 @@ export default function PredictionsPage() {
 
 
   return (
-    <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
+    <div className="grid auto-rows-max items-start gap-4 md:gap-8">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><BrainCircuit /> AI Predictions</CardTitle>
@@ -107,8 +107,8 @@ export default function PredictionsPage() {
         )}
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="md:col-span-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="lg:col-span-7">
           <CardHeader>
             <CardTitle>Temperature Forecast</CardTitle>
           </CardHeader>
@@ -140,7 +140,7 @@ export default function PredictionsPage() {
           </CardContent>
         </Card>
 
-        <Card className="md:col-span-3">
+        <Card className="lg:col-span-7">
           <CardHeader>
             <CardTitle>Humidity Forecast</CardTitle>
           </CardHeader>
